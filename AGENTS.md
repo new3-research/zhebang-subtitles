@@ -12,3 +12,7 @@
 - 修改源文件后重新生成相关产物，检查差异。禁止编造来源、跳过失败检查或仅修改统计数字来通过测试。
 - 在 zhebang 根目录用本次字幕替换 data 工作副本中的对应内容，运行 `python3 scripts/check.py`、`python3 scripts/check_evidence.py` 和 `python3 scripts/memes.py --check`。若引用失效，列出受影响的条目。
 - 交付时列出改动、依据、检查结果和遗留疑点。外部贡献走 fork 和 PR，未经授权不得推送组织主分支或合并他人投稿。
+
+## 合并前检查
+
+所有面向 `main` 的 PR 必须通过 [CI](.github/workflows/ci.yml) 中的 `Subtitles` 检查，管理员同样适用。该任务会核对双轨字幕、时间顺序、理论引文和梗库引用。若目标分支已更新，先同步最新的 `main` 并等待重新检查。遇到失败请在 PR 的 Checks 中查看日志，修正后推送到原分支。
